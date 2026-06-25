@@ -9,6 +9,7 @@ import ru.diasoft.spring.dao.QuestionDao;
 import ru.diasoft.spring.domain.Question;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -19,6 +20,11 @@ class QuestionServiceImplTest {
 
     private static final Question Q1 = new Question("What is 2+2?", List.of("4", "3", "5"), 0);
     private static final Question Q2 = new Question("What is 3+3?", List.of("6", "5", "7"), 0);
+
+    @org.junit.jupiter.api.BeforeAll
+    static void setLocale() {
+        Locale.setDefault(Locale.ENGLISH);
+    }
 
     @MockBean
     private QuestionDao mockDao;
