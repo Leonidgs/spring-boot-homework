@@ -1,0 +1,8 @@
+application:
+  questions-file: questions.csv
+  passing-score: 3
+
+spring:
+  messages:
+    basename: messages
+    encoding: UTF-8
