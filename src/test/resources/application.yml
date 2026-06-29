@@ -1,6 +1,7 @@
 application:
   questions-file: questions.csv
   passing-score: 2
+  locale: en
 
 spring:
   messages:

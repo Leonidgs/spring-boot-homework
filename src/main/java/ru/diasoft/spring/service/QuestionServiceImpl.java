@@ -16,15 +16,18 @@ public class QuestionServiceImpl implements QuestionService {
     private final IOService ioService;
     private final MessageSource messageSource;
     private final int passingScore;
+    private final Locale locale;
 
     public QuestionServiceImpl(QuestionDao dao,
                                IOService ioService,
                                MessageSource messageSource,
-                               @Value("${application.passing-score}") int passingScore) {
+                               @Value("${application.passing-score}") int passingScore,
+                               @Value("${application.locale}") String locale) {
         this.dao = dao;
         this.ioService = ioService;
         this.messageSource = messageSource;
         this.passingScore = passingScore;
+        this.locale = Locale.forLanguageTag(locale);
     }
 
     @Override
@@ -55,11 +58,10 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     private void printQuestion(int number, Question question) {
-        String questionText = msg(question.getText());
-        ioService.println(msg("question.header", number, questionText));
+        ioService.println(msg("question.header", number, question.getText()));
         List<String> answers = question.getAnswers();
         for (int j = 0; j < answers.size(); j++) {
-            ioService.println("  " + (j + 1) + ". " + msg(answers.get(j)));
+            ioService.println("  " + (j + 1) + ". " + answers.get(j));
         }
     }
 
@@ -79,7 +81,7 @@ public class QuestionServiceImpl implements QuestionService {
             ioService.println("");
             return true;
         } else {
-            String correctAnswerText = msg(question.getAnswers().get(question.getCorrectAnswerIndex()));
+            String correctAnswerText = question.getAnswers().get(question.getCorrectAnswerIndex());
             ioService.println(msg("answer.incorrect",
                     question.getCorrectAnswerIndex() + 1,
                     correctAnswerText));
@@ -100,6 +102,6 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     private String msg(String key, Object... args) {
-        return messageSource.getMessage(key, args, key, Locale.getDefault());
+        return messageSource.getMessage(key, args, key, locale);
     }
 }

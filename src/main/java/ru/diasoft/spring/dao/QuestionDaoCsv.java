@@ -36,11 +36,12 @@ public class QuestionDaoCsv implements QuestionDao {
                 }
                 String[] parts = line.split(",");
                 String text = parts[0].trim();
+                int correctAnswerIndex = Integer.parseInt(parts[parts.length - 1].trim());
                 List<String> answers = new ArrayList<>();
-                for (int i = 1; i < parts.length; i++) {
+                for (int i = 1; i < parts.length - 1; i++) {
                     answers.add(parts[i].trim());
                 }
-                questions.add(new Question(text, answers, 0));
+                questions.add(new Question(text, answers, correctAnswerIndex));
             }
         } catch (Exception e) {
             throw new RuntimeException("Failed to read CSV resource: " + csvResourceName, e);
