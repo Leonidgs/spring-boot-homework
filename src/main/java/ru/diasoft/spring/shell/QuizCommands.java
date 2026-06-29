@@ -1,5 +1,6 @@
 package ru.diasoft.spring.shell;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.MessageSource;
 import org.springframework.shell.standard.ShellComponent;
 import org.springframework.shell.standard.ShellMethod;
@@ -16,11 +17,14 @@ public class QuizCommands {
     private final QuestionDao questionDao;
     private final MessageSource messageSource;
     private final QuizState quizState;
+    private final Locale locale;
 
-    public QuizCommands(QuestionDao questionDao, MessageSource messageSource, QuizState quizState) {
+    public QuizCommands(QuestionDao questionDao, MessageSource messageSource, QuizState quizState,
+                        @Value("${application.locale}") String locale) {
         this.questionDao = questionDao;
         this.messageSource = messageSource;
         this.quizState = quizState;
+        this.locale = Locale.forLanguageTag(locale);
     }
 
     @ShellMethod(key = "login", value = "Log in with your first and last name")
@@ -69,10 +73,10 @@ public class QuizCommands {
         Question question = quizState.getCurrentQuestion();
         int number = quizState.getCurrentQuestionNumber();
         StringBuilder sb = new StringBuilder();
-        sb.append(msg("question.header", number, msg(question.getText()))).append("\n");
+        sb.append(msg("question.header", number, question.getText())).append("\n");
         List<String> answers = question.getAnswers();
         for (int i = 0; i < answers.size(); i++) {
-            sb.append("  ").append(i + 1).append(". ").append(msg(answers.get(i))).append("\n");
+            sb.append("  ").append(i + 1).append(". ").append(answers.get(i)).append("\n");
         }
         sb.append(msg("prompt.your-answer"));
         return sb.toString();
@@ -94,6 +98,6 @@ public class QuizCommands {
     }
 
     private String msg(String key, Object... args) {
-        return messageSource.getMessage(key, args, key, Locale.getDefault());
+        return messageSource.getMessage(key, args, key, locale);
     }
 }
