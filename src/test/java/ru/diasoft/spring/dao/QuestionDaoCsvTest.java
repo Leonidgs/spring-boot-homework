@@ -54,7 +54,7 @@ class QuestionDaoCsvTest {
 
     @Test
     void findAll_skipsEmptyLines() {
-        QuestionDaoCsv dao = new QuestionDaoCsv("questions-edge.csv");
+        QuestionDaoCsv dao = new QuestionDaoCsv("questions-edge.csv", "en");
         List<Question> questions = dao.findAll();
         assertEquals(2, questions.size());
         assertEquals("Question A?", questions.get(0).getText());
@@ -65,7 +65,7 @@ class QuestionDaoCsvTest {
 
     @Test
     void findAll_throwsRuntimeException_whenFileNotFound() {
-        QuestionDaoCsv dao = new QuestionDaoCsv("nonexistent.csv");
+        QuestionDaoCsv dao = new QuestionDaoCsv("nonexistent.csv", "en");
         assertThrows(RuntimeException.class, dao::findAll);
     }
 }
