@@ -16,8 +16,11 @@ public class QuestionDaoCsv implements QuestionDao {
 
     private final String csvResourceName;
 
-    public QuestionDaoCsv(@Value("${application.questions-file}") String csvResourceName) {
-        this.csvResourceName = csvResourceName;
+    public QuestionDaoCsv(@Value("${application.questions-file}") String csvResourceName,
+                          @Value("${application.locale}") String locale) {
+        String localizedName = csvResourceName.replaceFirst("(\\.[^.]+)$", "_" + locale + "$1");
+        boolean localized = getClass().getClassLoader().getResource(localizedName) != null;
+        this.csvResourceName = localized ? localizedName : csvResourceName;
     }
 
     @Override
